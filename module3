@@ -1,0 +1,191 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grand Plaza Hotel</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.rooms {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.room-card {
+  background: white;
+  padding: 15px;
+  width: 280px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.carousel img {
+  width: 100%;
+  display: none;
+  border-radius: 8px;
+}
+
+.carousel img.active {
+  display: block;
+}
+
+.room-card ul {
+  padding-left: 20px;
+}
+
+button {
+  background: teal;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.booking {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  width: 100%;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>Grand Plaza Hotel</h1>
+</header>
+
+<section class="rooms">
+
+  
+  <div class="room-card">
+    <div class="carousel">
+      <img src="C:\Users\ASUS\OneDrive\Desktop\photo2.jpg"class="active">
+      <img src="C:\Users\ASUS\OneDrive\Desktop\photo3.jpg">
+      <img src="C:\Users\ASUS\OneDrive\Desktop\photo3.jpg">
+    </div>
+
+    <h2>Deluxe Room</h2>
+    <p>₹3000 / night</p>
+
+    <ul>
+      <li>WiFi</li>
+      <li>AC</li>
+      <li>TV</li>
+    </ul>
+
+    <button onclick="selectRoom('Deluxe Room', 3000)">Select</button>
+  </div>
+
+  
+  <div class="room-card">
+    <div class="carousel">
+      <img src="C:\Users\ASUS\OneDrive\Desktop\photo2.jpg" class="active">
+      <img src="C:\Users\ASUS\OneDrive\Desktop\photo3.jpg">
+    </div>
+
+    <h2>Suite Room</h2>
+    <p>₹5000 / night</p>
+
+    <ul>
+      <li>WiFi</li>
+      <li>AC</li>
+      <li>TV</li>
+      <li>Mini Bar</li>
+    </ul>
+
+    <button onclick="selectRoom('Suite Room', 5000)">Select</button>
+  </div>
+
+</section>
+
+<section class="booking">
+  <h2>Book Your Stay</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="roomType" placeholder="Room Type" readonly>
+
+    <label>Check-in:</label>
+    <input type="date" id="checkin" required>
+
+    <label>Check-out:</label>
+    <input type="date" id="checkout" required>
+
+    <h3>Total Price: ₹<span id="total">0</span></h3>
+
+    <button type="submit">Book Now</button>
+  </form>
+</section>
+
+<script>
+let pricePerNight = 0;
+
+
+function selectRoom(type, price) {
+  document.getElementById("roomType").value = type;
+  pricePerNight = price;
+}
+
+
+document.getElementById("checkin").addEventListener("change", calculateTotal);
+document.getElementById("checkout").addEventListener("change", calculateTotal);
+
+function calculateTotal() {
+  let checkin = new Date(document.getElementById("checkin").value);
+  let checkout = new Date(document.getElementById("checkout").value);
+
+  if (checkin && checkout && checkout > checkin) {
+    let nights = (checkout - checkin) / (1000 * 60 * 60 * 24);
+    let total = nights * pricePerNight;
+    document.getElementById("total").innerText = total;
+  }
+}
+
+
+document.querySelectorAll(".carousel").forEach(carousel => {
+  let images = carousel.querySelectorAll("img");
+  let index = 0;
+
+  setInterval(() => {
+    images[index].classList.remove("active");
+    index = (index + 1) % images.length;
+    images[index].classList.add("active");
+  }, 2000);
+});
+
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Booking Successful!");
+});
+</script>
+
+</body>
+</html>
